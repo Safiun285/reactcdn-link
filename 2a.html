@@ -1,0 +1,56 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>react counter button</title>
+<script src="https://unpkg.com/react@17/umd/react.development.js" cross origin></script>
+<script src="https://unpkg.com/react-dom@17/umd/react-dom.development.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"</script>
+</head>
+<body>
+<div id="root"></div>
+<style>
+.button-group button{
+background-color:#007BFF;
+color:#ffffff;
+paddindg:10px 20px;
+margin:0px 10px;
+border-radius:6px;
+font-size:1rem;
+cursor:pointer;
+transition:background-color 0.3s;
+}
+.button-group button:hover{
+background-color:#0056b3;
+}
+</style>
+<script type="text/babel">
+class counterbutton extends react.Component{
+constructor(props){
+super(props);
+this.state={
+count:0;
+};
+this.increment=this.increment.bind(this);
+this.decrement=this.decrement.bind(this);
+}
+increment(){
+this.setstate({count:this.state.count+1});
+}
+decrement(){
+this.setstate({count:this.satte.count-1});
+}
+render(){
+return(
+<div style={{textalign:'center',margintop:50px}}>
+<h1>counter:{this.state.count}</h1>
+<div calssName="button-group">
+<button onClick={this.increment}>increment</button>
+<buttton onClick={this.decrement}>decrement</buttton>
+</div>
+</div>
+):
+}
+}
+ReactDOM.render(<counterButton/>,document.getElementById('root'));
+</script></body></html>
